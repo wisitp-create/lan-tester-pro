@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP Scanner - Network Tester</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e19;color:#e8eef8;font-family:Arial,sans-serif;padding:18px}
+.container{max-width:760px;margin:auto}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.back{background:#1c293d;color:white;text-decoration:none;padding:11px 15px;border-radius:10px}
+h1{font-size:23px;margin:0}
+.sub{color:#8292aa;font-size:13px;margin-top:5px}
+.card{background:#111c2e;border:1px solid #24344d;border-radius:15px;padding:17px;margin-bottom:14px}
+.label{color:#8292aa;font-size:12px}
+.value{font-size:21px;font-weight:bold;margin-top:7px;overflow-wrap:anywhere}
+.green{color:#35d49a}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;border:0;border-radius:11px;padding:15px;background:#2878ed;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55}
+.note{color:#8292aa;font-size:12px;line-height:1.6;margin-top:12px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:470px}
+th{text-align:left;color:#8292aa;font-weight:normal;padding:12px 7px;border-bottom:1px solid #293951}
+td{padding:13px 7px;border-bottom:1px solid #25344a;overflow-wrap:anywhere}
+.status{color:#35d49a;font-weight:bold}
+.device-row{cursor:pointer}
+.device-row:active{background:#1c2b42}
+.empty{text-align:center;color:#8292aa;padding:25px}
+.small{font-size:12px;color:#8292aa;margin-top:10px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:10;padding:20px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modalbox{background:#111c2e;border:1px solid #344866;border-radius:16px;padding:20px;width:100%;max-width:430px;max-height:calc(100vh - 40px);overflow-y:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modalhead strong{font-size:19px}
+.close{width:auto;padding:7px 13px;background:#263750}
+.detail{display:grid;grid-template-columns:110px 1fr;gap:13px;padding:12px 0;border-bottom:1px solid #293951}
+.detail span:first-child{color:#8292aa;font-size:13px}
+.detail span:last-child{overflow-wrap:anywhere;font-weight:bold}
+.hint{color:#8292aa;font-size:12px;margin-top:12px}
+@media(max-width:420px){body{padding:12px}.value{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top">
+    <a class="back" href="/mobile">← Back</a>
+    <div>
+      <h1>IP Scanner</h1>
+      <div class="sub">ETHERNET NETWORK DISCOVERY</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="info">
+      <div>
+        <div class="label">INTERFACE</div>
+        <div class="value green">eth0</div>
+      </div>
+      <div>
+        <div class="label">LAN IP</div>
+        <div class="value" id="localip">--</div>
+      </div>
+      <div>
+        <div class="label">NETWORK</div>
+        <div class="value" id="network">--</div>
+      </div>
+      <div>
+        <div class="label">DEVICES FOUND</div>
+        <div class="value green" id="found">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <button id="scanbtn" onclick="scanNetwork()">START NETWORK SCAN</button>
+    <div class="note" id="message">Ready to scan customer LAN through eth0.</div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:bold;margin-bottom:12px">DISCOVERED DEVICES</div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>IP ADDRESS</th>
+            <th>HOSTNAME</th>
+            <th>VENDOR</th>
+          </tr>
+        </thead>
+        <tbody id="devices">
+          <tr><td colspan="3" class="empty">Press START NETWORK SCAN</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="small" id="total"></div>
+    <div class="hint">Tap any device to view full details.</div>
+  </div>
+</div>
+
+<div class="modal" id="deviceModal" onclick="closeOutside(event)">
+  <div class="modalbox">
+    <div class="modalhead">
+      <strong>DEVICE DETAILS</strong>
+      <button class="close" onclick="closeDetails()">CLOSE</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<script>
+var scannedDevices = [];
+
+function addCell(row, value) {
+    var td = document.createElement('td');
+    td.textContent = value || 'Unknown';
+    row.appendChild(td);
+}
+
+function showDetails(index) {
+    var d = scannedDevices[index];
+    if (!d) return;
+
+    var content = document.getElementById('detailContent');
+    content.innerHTML = '';
+
+    var fields = [
+        ['IP ADDRESS', d.ip],
+        ['MAC ADDRESS', d.mac],
+        ['HOSTNAME', d.hostname],
+        ['VENDOR (OUI)', d.vendor],
+        ['MANUFACTURER', d.manufacturer],
+        ['DEVICE TYPE', d.device_type],
+        ['MODEL', d.model],
+        ['MODEL HINT', d.model_hint],
+        ['METHOD', d.status],
+        ['INTERFACE', 'eth0'],
+        ['SERVICES', (d.services || []).join(', ') || 'N/A'],
+        ['EVIDENCE', (d.evidence || []).join(' | ') || 'N/A']
+    ];
+
+    fields.forEach(function(item) {
+        var row = document.createElement('div');
+        row.className = 'detail';
+
+        var label = document.createElement('span');
+        label.textContent = item[0];
+
+        var value = document.createElement('span');
+        value.textContent = item[1] || 'Unknown';
+
+        row.appendChild(label);
+        row.appendChild(value);
+        content.appendChild(row);
+    });
+
+    document.getElementById('deviceModal').className = 'modal show';
+}
+
+function closeDetails() {
+    document.getElementById('deviceModal').className = 'modal';
+}
+
+function closeOutside(event) {
+    if (event.target.id === 'deviceModal') {
+        closeDetails();
+    }
+}
+
+function scanNetwork() {
+    var btn = document.getElementById('scanbtn');
+    var msg = document.getElementById('message');
+    var body = document.getElementById('devices');
+
+    btn.disabled = true;
+    btn.textContent = 'SCANNING...';
+    msg.textContent = 'Scanning customer LAN through eth0. Please wait.';
+    body.innerHTML = '<tr><td colspan="3" class="empty">Scanning network...</td></tr>';
+
+    fetch('/api/scan?time=' + Date.now(), {cache:'no-store'})
+    .then(function(response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+    })
+    .then(function(data) {
+        if (!data.success) {
+            throw new Error(data.message || 'Scan failed');
+        }
+
+        document.getElementById('localip').textContent = data.local_ip;
+        document.getElementById('network').textContent = data.network;
+        document.getElementById('found').textContent = data.found;
+        document.getElementById('total').textContent =
+            'Scanned ' + data.total_scanned + ' IP addresses';
+
+        scannedDevices = data.devices || [];
+        body.innerHTML = '';
+
+        if (scannedDevices.length === 0) {
+            body.innerHTML = '<tr><td colspan="3" class="empty">No devices found</td></tr>';
+        }
+
+        scannedDevices.forEach(function(device, index) {
+            var tr = document.createElement('tr');
+            tr.className = 'device-row';
+
+            addCell(tr, device.ip);
+            addCell(tr, device.hostname);
+            addCell(tr, device.vendor);
+
+            tr.onclick = function() {
+                showDetails(index);
+            };
+
+            body.appendChild(tr);
+        });
+
+        msg.textContent = 'Scan completed successfully.';
+    })
+    .catch(function(error) {
+        msg.textContent = 'ERROR: ' + error.message;
+        body.innerHTML = '<tr><td colspan="3" class="empty">Scan failed</td></tr>';
+    })
+    .finally(function() {
+        btn.disabled = false;
+        btn.textContent = 'SCAN AGAIN';
+    });
+}
+
+scanNetwork();
+</script>
+</body>
+</html>

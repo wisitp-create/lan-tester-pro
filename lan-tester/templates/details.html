@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=480,height=320,user-scalable=no">
+
+<title>LAN TESTER - DETAILS</title>
+
+<script>if(/armv[67]l|raspberry/i.test(navigator.userAgent)){document.documentElement.className += " pi-device";}</script>
+<style>
+
+* {
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+
+    width: 480px;
+    height: 320px;
+
+    overflow: hidden;
+
+    background: #06101a;
+    color: #ffffff;
+
+    font-family: Arial, sans-serif;
+}
+
+button {
+    border: 0;
+    outline: 0;
+    font-family: Arial, sans-serif;
+    touch-action: manipulation;
+}
+
+
+/* =====================================================
+   PAGE
+   ===================================================== */
+
+.page {
+    width: 480px;
+    height: 320px;
+
+    padding: 5px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0b1b2b 0%,
+            #06101a 48%,
+            #030910 100%
+        );
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.header {
+    width: 100%;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7px;
+
+    border-bottom: 1px solid #1478c9;
+
+    color: #55aaff;
+
+    font-size: 14px;
+    font-weight: 900;
+
+    letter-spacing: .3px;
+
+    text-shadow:
+        0 0 6px rgba(40,150,255,.25);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.back-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #6da8d8;
+
+    font-size: 8px;
+    font-weight: 900;
+}
+
+
+/* =====================================================
+   CONTENT
+   ===================================================== */
+
+.content {
+    width: 100%;
+    height: 233px;
+
+    display: flex;
+
+    gap: 5px;
+
+    padding-top: 5px;
+    padding-bottom: 4px;
+}
+
+
+/* =====================================================
+   COLUMNS
+   ===================================================== */
+
+.column {
+    width: 50%;
+    height: 224px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   CARD
+   ===================================================== */
+
+.card {
+    width: 100%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #10263a,
+            #091725
+        );
+
+    border: 1px solid #164c70;
+
+    border-radius: 7px;
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.035),
+        0 2px 5px rgba(0,0,0,.45);
+}
+
+
+/* =====================================================
+   CARD HEIGHT
+   ===================================================== */
+
+.card.link {
+    height: 72px;
+}
+
+.card.switch {
+    height: 72px;
+}
+
+.card.traffic {
+    height: 72px;
+}
+
+.card.ip {
+    height: 72px;
+}
+
+.card.routing {
+    height: 72px;
+}
+
+.card.test {
+    height: 72px;
+}
+
+
+/* =====================================================
+   CARD TITLE
+   ===================================================== */
+
+.card-title {
+    height: 19px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 7px;
+
+    color: #43a5ff;
+
+    border-bottom: 1px solid #153b58;
+
+    font-size: 9px;
+    font-weight: 900;
+
+    letter-spacing: .2px;
+}
+
+.card-title-icon {
+    margin-right: 5px;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   ROW
+   ===================================================== */
+
+.row {
+    height: 17px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 7px;
+
+    border-bottom: 1px solid rgba(55,91,116,.35);
+
+    white-space: nowrap;
+
+    overflow: hidden;
+}
+
+.row:last-child {
+    border-bottom: 0;
+}
+
+
+/* =====================================================
+   LABEL
+   ===================================================== */
+
+.label {
+    width: 82px;
+
+    flex-shrink: 0;
+
+    color: #72a7d1;
+
+    font-size: 8px;
+}
+
+
+/* =====================================================
+   VALUE
+   ===================================================== */
+
+.value {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    text-align: right;
+
+    color: #f0f6fb;
+
+    font-size: 8px;
+    font-weight: 900;
+}
+
+.good {
+    color: #27e58a !important;
+}
+
+.bad {
+    color: #ff5961 !important;
+}
+
+.blue {
+    color: #58b0ff !important;
+}
+
+.muted {
+    color: #8a9aaa !important;
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.footer {
+    width: 100%;
+    height: 43px;
+
+    display: flex;
+
+    gap: 5px;
+}
+
+.btn {
+    height: 39px;
+
+    border-radius: 7px;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 900;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.16),
+        0 3px 7px rgba(0,0,0,.4);
+}
+
+.btn:active {
+    opacity: .72;
+    transform: translateY(1px);
+}
+
+.back {
+    width: 50%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #63778b,
+            #405364
+        );
+}
+
+.exit {
+    width: 50%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ff5b61,
+            #d93640
+        );
+}
+
+
+/* =====================================================
+   TEST RESULT
+   ===================================================== */
+
+.result-pass {
+    color: #25e58a !important;
+}
+
+.result-fail {
+    color: #ff5961 !important;
+}
+
+
+/* RESPONSIVE WEB */
+html, body {
+    width:100%;
+    min-height:100vh;
+    height:auto;
+    overflow:auto;
+}
+.page {
+    width:100%;
+    max-width:1200px;
+    min-height:100vh;
+    height:auto;
+    margin:0 auto;
+}
+
+/* PI: KEEP ORIGINAL 480x320 */
+html.pi-device, html.pi-device body {
+    width:480px;
+    height:320px;
+    min-height:320px;
+    overflow:hidden;
+}
+.pi-device .page {
+    width:480px;
+    height:320px;
+    min-height:320px;
+    margin:0;
+}
+@media(max-width:600px) {
+    body { padding:8px; }
+    .page { width:100%; }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+
+    <!-- =================================================
+         HEADER
+         ================================================= -->
+
+    <div class="header">
+
+        <div class="header-left">
+
+            <span
+                class="back-icon"
+                onclick="goBack()">
+                ‹
+            </span>
+
+            <span>
+                NETWORK DETAILS
+            </span>
+
+        </div>
+
+        <div class="header-right">
+
+            <span id="header-interface">
+                ETH0
+            </span>
+
+            <span id="clock">
+                --:--:--
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         CONTENT
+         ================================================= -->
+
+    <div class="content">
+
+
+        <!-- =================================================
+             LEFT COLUMN
+             ================================================= -->
+
+        <div class="column">
+
+
+            <!-- LINK -->
+
+            <div class="card link">
+
+                <div class="card-title">
+                    <span class="card-title-icon">🔗</span>
+                    LINK
+                </div>
+
+                <div class="row">
+                    <span class="label">Link State</span>
+                    <span id="link_state" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">Speed</span>
+                    <span id="speed" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">Duplex</span>
+                    <span id="duplex" class="value">
+                        N/A
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- SWITCH -->
+
+            <div class="card switch">
+
+                <div class="card-title">
+                    <span class="card-title-icon">▣</span>
+                    SWITCH
+                </div>
+
+                <div class="row">
+                    <span class="label">Switch Name</span>
+                    <span id="switch" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">Port</span>
+                    <span id="port" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">VLAN</span>
+                    <span id="vlan" class="value">
+                        N/A
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- TRAFFIC -->
+
+            <div class="card traffic">
+
+                <div class="card-title">
+                    <span class="card-title-icon">〽</span>
+                    TRAFFIC
+                </div>
+
+                <div class="row">
+                    <span class="label">RX</span>
+                    <span id="rx" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">TX</span>
+                    <span id="tx" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">Errors</span>
+                    <span id="errors" class="value">
+                        0
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             RIGHT COLUMN
+             ================================================= -->
+
+        <div class="column">
+
+
+            <!-- IP CONFIGURATION -->
+
+            <div class="card ip">
+
+                <div class="card-title">
+                    <span class="card-title-icon">◎</span>
+                    IP CONFIGURATION
+                </div>
+
+                <div class="row">
+                    <span class="label">IPv4</span>
+                    <span id="ipv4" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">Prefix</span>
+                    <span id="prefix" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">Gateway</span>
+                    <span id="gateway" class="value">
+                        N/A
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- ROUTING -->
+
+            <div class="card routing">
+
+                <div class="card-title">
+                    <span class="card-title-icon">⌁</span>
+                    ROUTING
+                </div>
+
+                <div class="row">
+                    <span class="label">Gateway MAC</span>
+                    <span id="gateway_mac" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">Route</span>
+                    <span id="route" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">DNS</span>
+                    <span id="dns" class="value">
+                        N/A
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- TEST -->
+
+            <div class="card test">
+
+                <div class="card-title">
+                    <span class="card-title-icon">✓</span>
+                    TEST RESULT
+                </div>
+
+                <div class="row">
+                    <span class="label">GW Ping</span>
+                    <span id="gw_ping" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">Internet</span>
+                    <span id="inet_ping" class="value">
+                        N/A
+                    </span>
+                </div>
+
+                <div class="row">
+                    <span class="label">Chassis</span>
+                    <span id="chassis" class="value">
+                        N/A
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         FOOTER
+         ================================================= -->
+
+    <div class="footer">
+
+        <button
+            id="backBtn"
+            class="btn back"
+            onclick="goBack()">
+            ‹ BACK
+        </button>
+
+        <button
+            id="exitBtn"
+            class="btn exit"
+            onclick="exitApp()">
+            ⇥ EXIT
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   CLOCK
+   ===================================================== */
+
+function updateClock() {
+
+    var el = document.getElementById("clock");
+
+    if (!el) {
+        return;
+    }
+
+    var d = new Date();
+
+    var h = d.getHours();
+    var m = d.getMinutes();
+    var s = d.getSeconds();
+
+    if (h < 10) h = "0" + h;
+    if (m < 10) m = "0" + m;
+    if (s < 10) s = "0" + s;
+
+    el.innerHTML =
+        h + ":" + m + ":" + s;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+
+/* =====================================================
+   HELPER
+   ===================================================== */
+
+function setValue(id, value, cls) {
+
+    var el = document.getElementById(id);
+
+    if (!el) {
+        return;
+    }
+
+    if (
+        value === undefined ||
+        value === null ||
+        value === ""
+    ) {
+        value = "N/A";
+    }
+
+    el.innerHTML = String(value);
+
+    el.className = "value";
+
+    if (cls) {
+        el.className += " " + cls;
+    }
+}
+
+
+/* =====================================================
+   PING COLOR
+   ===================================================== */
+
+function pingClass(value) {
+
+    if (!value) {
+        return "bad";
+    }
+
+    if (
+        String(value).indexOf("PASS") === 0
+    ) {
+        return "good";
+    }
+
+    return "bad";
+}
+
+
+/* =====================================================
+   LOAD REAL DATA
+   ===================================================== */
+
+function loadDetails() {
+
+    var xhr = new XMLHttpRequest();
+
+    xhr.open(
+        "GET",
+        "/api/test?_t=" + new Date().getTime(),
+        true
+    );
+
+    xhr.timeout = 15000;
+
+    xhr.onreadystatechange = function() {
+
+        if (
+            xhr.readyState !== 4
+        ) {
+            return;
+        }
+
+        if (
+            xhr.status < 200 ||
+            xhr.status >= 300
+        ) {
+            return;
+        }
+
+        var data;
+
+        try {
+            data = JSON.parse(xhr.responseText);
+        }
+        catch (e) {
+            return;
+        }
+
+        if (!data) {
+            return;
+        }
+
+
+        /* HEADER */
+
+        setValue(
+            "header-interface",
+            data.interface || "ETH0",
+            "blue"
+        );
+
+
+        /* LINK */
+
+        var linkClass =
+            data.connected === false
+            ? "bad"
+            : "good";
+
+        setValue(
+            "link_state",
+            data.link_state ||
+            (data.connected === false
+                ? "DOWN"
+                : "UP"),
+            linkClass
+        );
+
+        setValue(
+            "speed",
+            data.speed || "N/A",
+            data.connected === false
+                ? "bad"
+                : "good"
+        );
+
+        setValue(
+            "duplex",
+            data.duplex || "N/A",
+            data.connected === false
+                ? "muted"
+                : ""
+        );
+
+
+        /* SWITCH */
+
+        setValue(
+            "switch",
+            data.switch || "N/A"
+        );
+
+        setValue(
+            "port",
+            data.port || "N/A"
+        );
+
+        setValue(
+            "vlan",
+            data.vlan || "N/A"
+        );
+
+
+        /* TRAFFIC */
+
+        setValue(
+            "rx",
+            data.rx_bytes || "0 KB"
+        );
+
+        setValue(
+            "tx",
+            data.tx_bytes || "0 KB"
+        );
+
+        var errors =
+            (data.rx_errors || 0) +
+            " / " +
+            (data.tx_errors || 0);
+
+        setValue(
+            "errors",
+            errors
+        );
+
+
+        /* IP */
+
+        setValue(
+            "ipv4",
+            data.ip ||
+            data.ipv4 ||
+            "N/A"
+        );
+
+        setValue(
+            "prefix",
+            data.prefix || "N/A"
+        );
+
+        setValue(
+            "gateway",
+            data.gateway || "N/A"
+        );
+
+
+        /* ROUTING */
+
+        setValue(
+            "gateway_mac",
+            data.gateway_mac || "N/A"
+        );
+
+        setValue(
+            "route",
+            data.route || "N/A"
+        );
+
+        setValue(
+            "dns",
+            data.dns || "N/A"
+        );
+
+
+        /* TEST */
+
+        setValue(
+            "gw_ping",
+            data.gw_ping || "FAIL",
+            pingClass(data.gw_ping)
+        );
+
+        setValue(
+            "inet_ping",
+            data.inet_ping || "FAIL",
+            pingClass(data.inet_ping)
+        );
+
+        setValue(
+            "chassis",
+            data.chassis_id ||
+            data.chassis ||
+            "N/A"
+        );
+
+    };
+
+    xhr.ontimeout = function() {
+        setValue("gw_ping", "TIMEOUT", "bad");
+        setValue("inet_ping", "TIMEOUT", "bad");
+    };
+
+    xhr.send(null);
+}
+
+
+/* =====================================================
+   BACK
+   ===================================================== */
+
+function goBack() {
+
+    window.location.href =
+        "/?v=" + new Date().getTime();
+}
+
+
+/* =====================================================
+   EXIT
+   ===================================================== */
+
+function exitApp() {
+
+    window.location.href =
+        "/app-exit?v=" + new Date().getTime();
+}
+
+
+/* =====================================================
+   TOUCH
+   ===================================================== */
+
+var touchLock = false;
+
+document.addEventListener(
+    "touchend",
+    function(e) {
+
+        if (touchLock) {
+            return;
+        }
+
+        var target = e.target;
+
+        while (
+            target &&
+            target !== document
+        ) {
+
+            if (
+                target.tagName &&
+                target.tagName.toLowerCase() === "button"
+            ) {
+
+                touchLock = true;
+
+                try {
+                    target.click();
+                }
+                catch (err) {
+                }
+
+                setTimeout(
+                    function() {
+                        touchLock = false;
+                    },
+                    250
+                );
+
+                e.preventDefault();
+
+                return false;
+            }
+
+            target = target.parentNode;
+        }
+
+    },
+    false
+);
+
+
+/* =====================================================
+   START
+   ===================================================== */
+
+loadDetails();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAN TESTER PRO | Field Service</title>
+<style>
+:root{--bg:#08111f;--side:#0d192a;--panel:#111f33;--panel2:#172941;--line:#263b56;--txt:#edf4ff;--muted:#91a5bd;--blue:#45a7ff;--green:#32d69a;--red:#ff6578;--amber:#ffc266}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:#197dce;color:#fff;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.12)}button.secondary{background:#263d59}button.green{background:#087b5a}button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--side);border-right:1px solid var(--line);padding:22px 15px;flex-shrink:0}.brand{font-size:19px;font-weight:850;letter-spacing:.5px;padding:4px 9px}.brand b{color:var(--blue)}.tagline{font-size:10px;letter-spacing:1.4px;color:var(--muted);padding:4px 10px 25px}.nav-label{font-size:10px;color:#6f849e;letter-spacing:1.4px;padding:12px 10px 6px}.nav button{width:100%;display:flex;gap:11px;align-items:center;text-align:left;background:transparent;color:#aebfd2;margin:3px 0;padding:12px}.nav button.active,.nav button:hover{background:#1a304a;color:#fff}.nav .ico{width:20px;text-align:center;color:var(--blue)}
+.main{flex:1;min-width:0;max-width:1600px;margin:auto;padding:26px 30px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:23px}.eyebrow{color:var(--blue);font-size:11px;font-weight:750;letter-spacing:1.5px}h1{font-size:25px;margin:4px 0}.subtitle{color:var(--muted);font-size:12px}.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;font-size:12px;color:var(--muted);display:flex;gap:7px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.metric-title{font-size:11px;color:var(--muted);letter-spacing:.5px}.metric{font-size:23px;font-weight:800;margin-top:10px;overflow-wrap:anywhere}.metric-sub{font-size:11px;color:var(--muted);margin-top:5px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 11px}.section-head h2{font-size:15px;margin:0}.section-head span{font-size:11px;color:var(--muted)}.two{display:grid;grid-template-columns:1.15fr .85fr;gap:13px}.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.info label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.info strong{font-size:13px;overflow-wrap:anywhere}.wide{grid-column:1/-1}.card h3{font-size:14px;margin:0 0 17px}.notice{border:1px solid #72562b;background:#382b18;color:#ffda9a;border-radius:12px;padding:13px 15px;margin-bottom:15px;line-height:1.55}.notice.ok{border-color:#205e4b;background:#102e29;color:#9af0ce}.notice.bad{border-color:#753744;background:#351c26;color:#ffb3bf}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{color:#8ebce8;font-weight:700}.muted{color:var(--muted)}input,textarea,select{width:100%;background:#091626;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:11px;outline:none}textarea{min-height:90px;resize:vertical}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.empty{padding:25px;text-align:center;color:var(--muted)}.foot{color:#71869e;font-size:10px;margin-top:25px}.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#19334d;color:#a9d7ff;font-size:11px}.report-paper{background:#fff;color:#172033;border-radius:12px;padding:30px}.report-paper h2,.report-paper h3{color:#132a45}.report-paper .muted{color:#53657a}.report-head{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #1c6eaa;padding-bottom:16px;margin-bottom:20px}.report-head h2{margin:0;font-size:22px}.report-table{width:100%;min-width:0;border-collapse:collapse;margin:12px 0}.report-table td,.report-table th{color:#182638;border:1px solid #cbd5e1;padding:8px;white-space:normal}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:55px}.sign{text-align:center;border-top:1px solid #64748b;padding-top:8px}.hide{display:none!important}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px 12px 8px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:inline-block}.tagline{display:inline-block;padding:0 8px}.nav{display:flex;overflow-x:auto;gap:4px}.nav-label{display:none}.nav button{width:auto;white-space:nowrap;padding:10px 12px;font-size:12px}.main{padding:17px 13px}.grid{gap:8px}.card{padding:13px}.metric{font-size:19px}h1{font-size:21px}.formgrid{grid-template-columns:1fr}.report-paper{padding:16px}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff!important;color:#111!important}
+ .sidebar,.top,.foot,.no-print{display:none!important}
+ .app,.main{display:block!important;margin:0!important;padding:0!important;max-width:none!important}
+ .page{display:none!important}
+ #report{display:block!important}
+ #reportEditor{display:none!important}
+ #printReport{display:block!important}
+ .report-paper{padding:0!important;border:0!important;border-radius:0!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">LAN TESTER <b>PRO</b></div><div class="tagline">FIELD NETWORK DIAGNOSTICS</div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>ภาพรวม</button>
+  <button data-page="lantest"><span class="ico">⌁</span>ทดสอบ LAN</button>
+  <button data-page="switch"><span class="ico">▤</span>ข้อมูล Switch</button>
+  <button data-page="traffic"><span class="ico">⇅</span>Traffic</button>
+  <button data-page="scanner"><span class="ico">⌕</span>IP Scanner ใหม่</button>
+  <button data-page="history"><span class="ico">◷</span>ประวัติเดิม</button>
+  <button data-page="report"><span class="ico">▧</span>รายงาน PDF</button>
+  <button data-page="site"><span class="ico">⚙</span>ข้อมูลงาน</button>
+ </nav>
+</aside>
+<main class="main">
+ <header class="top">
+  <div><div class="eyebrow">NETWORK OPERATIONS</div><h1 id="pageTitle">ภาพรวมระบบ LAN</h1><div class="subtitle">Field Service Network Diagnostic & Report</div></div>
+  <div class="top-actions"><div class="pill"><i class="dot" id="liveDot"></i><span id="liveText">กำลังเชื่อมต่อ</span></div><button onclick="runTest()">↻ ทดสอบใหม่</button></div>
+ </header>
+
+ <section class="page active" id="dashboard">
+  <div id="sourceNotice" class="notice">กำลังตรวจสอบ Ethernet...</div>
+  <div class="grid">
+   <div class="card"><div class="metric-title">LAN STATUS</div><div class="metric" id="status">—</div><div class="metric-sub">Ethernet</div></div>
+   <div class="card"><div class="metric-title">LAN IPv4</div><div class="metric" id="ip">—</div><div class="metric-sub" id="iface">Interface: —</div></div>
+   <div class="card"><div class="metric-title">LINK SPEED</div><div class="metric" id="speed">—</div><div class="metric-sub" id="duplex">Duplex: —</div></div>
+   <div class="card"><div class="metric-title">GATEWAY</div><div class="metric" id="gateway">—</div><div class="metric-sub">จาก API ทดสอบเดิม</div></div>
+  </div>
+  <div class="section-head"><h2>รายละเอียด Ethernet</h2><span>ข้อมูลจาก API เดิม</span></div>
+  <div class="two">
+   <div class="card"><h3>Network Interface</h3><div class="info">
+    <div><label>Hostname</label><strong id="hostname">—</strong></div><div><label>MAC Address</label><strong id="mac">—</strong></div>
+    <div><label>Subnet / Prefix</label><strong id="subnet">—</strong></div><div><label>MTU</label><strong id="mtu">—</strong></div>
+    <div><label>DNS</label><strong id="dns">—</strong></div><div><label>IPv6</label><strong id="ipv6">—</strong></div>
+    <div><label>Gateway MAC</label><strong id="gwmac">—</strong></div><div><label>Route</label><strong id="route">—</strong></div>
+   </div></div>
+   <div class="card"><h3>Connectivity</h3><div class="info">
+    <div><label>Gateway Ping</label><strong id="gwPing">—</strong></div><div><label>Internet Ping</label><strong id="internetPing">—</strong></div>
+    <div><label>Link</label><strong id="connected">—</strong></div><div><label>Reported Interface</label><strong id="sourceInterface">—</strong></div>
+   </div><p class="muted">แสดงผลตาม API เดิม หาก interface ไม่ใช่ eth0 จะไม่ยืนยันเป็นผล LAN</p></div>
+  </div>
+ </section>
+
+ <section class="page" id="lantest">
+  <div class="section-head"><h2>ทดสอบ Ethernet LAN</h2><span>ตรวจผลผ่าน API เดิม</span></div>
+  <div id="lanNotice" class="notice">รอผลทดสอบ</div>
+  <div class="card"><div class="actions"><button onclick="runTest()">เริ่มทดสอบ</button><button class="secondary" onclick="go('report')">นำผลไปทำรายงาน PDF</button></div><div class="info" style="margin-top:20px">
+   <div><label>IPv4</label><strong id="t_ip">—</strong></div><div><label>Subnet</label><strong id="t_subnet">—</strong></div>
+   <div><label>Gateway</label><strong id="t_gateway">—</strong></div><div><label>Speed / Duplex</label><strong id="t_link">—</strong></div>
+   <div><label>Gateway Ping</label><strong id="t_gw">—</strong></div><div><label>Internet Ping</label><strong id="t_inet">—</strong></div>
+  </div></div>
+ </section>
+
+ <section class="page" id="switch">
+  <div class="section-head"><h2>Switch Discovery</h2><span>LLDP จาก API เดิม หากมีข้อมูล</span></div>
+  <div class="grid">
+   <div class="card"><div class="metric-title">SWITCH NAME</div><div class="metric" id="swName">—</div></div>
+   <div class="card"><div class="metric-title">SWITCH PORT</div><div class="metric" id="swPort">—</div></div>
+   <div class="card"><div class="metric-title">VLAN</div><div class="metric" id="swVlan">—</div></div>
+   <div class="card"><div class="metric-title">MANAGEMENT IP</div><div class="metric" id="swMgmt">—</div></div>
+  </div>
+  <div class="section-head"><h2>รายละเอียด LLDP</h2></div><div class="card"><div class="info">
+   <div><label>Chassis ID</label><strong id="chassis">—</strong></div><div><label>Port Description</label><strong id="portDesc">—</strong></div><div><label>Capability</label><strong id="capability">—</strong></div>
+  </div><p class="muted">หากไม่พบ LLDP จะแสดง N/A ไม่ได้แปลว่าสาย LAN เสีย</p></div>
+ </section>
+
+ <section class="page" id="traffic">
+  <div class="section-head"><h2>Interface Traffic & Error Counters</h2><span>ตัวนับสะสมจาก API</span></div>
+  <div id="trafficNotice" class="notice">รอข้อมูล</div>
+  <div class="grid">
+   <div class="card"><div class="metric-title">RX BYTES</div><div class="metric" id="rxBytes">—</div></div><div class="card"><div class="metric-title">TX BYTES</div><div class="metric" id="txBytes">—</div></div>
+   <div class="card"><div class="metric-title">RX ERRORS</div><div class="metric" id="rxErrors">—</div></div><div class="card"><div class="metric-title">TX ERRORS</div><div class="metric" id="txErrors">—</div></div>
+   <div class="card"><div class="metric-title">RX PACKETS</div><div class="metric" id="rxPackets">—</div></div><div class="card"><div class="metric-title">TX PACKETS</div><div class="metric" id="txPackets">—</div></div>
+   <div class="card"><div class="metric-title">RX DROPPED</div><div class="metric" id="rxDropped">—</div></div><div class="card"><div class="metric-title">TX DROPPED</div><div class="metric" id="txDropped">—</div></div>
+  </div>
+ </section>
+
+ <section class="page" id="scanner">
+  <div class="section-head"><h2>IP Scanner ใหม่</h2><span>แยกจาก Scanner เดิม · eth0 เท่านั้น</span></div>
+  <div class="notice">ระบบนี้เรียก API ใหม่ /api/scan-v2 ไม่เรียก /api/scan และไม่อ่านข้อมูลจาก wlan0</div>
+  <div class="card">
+   <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div><div class="metric-title">INTERFACE</div><div class="metric" style="font-size:19px">eth0</div></div>
+    <div><div class="metric-title">LOCAL IP</div><div class="metric" id="scanLocal">—</div></div>
+    <div><div class="metric-title">NETWORK</div><div class="metric" id="scanNetwork">—</div></div>
+   </div>
+   <div class="actions" style="margin-top:18px"><button onclick="scanNetwork()">เริ่มสแกนเครือข่าย</button><span class="muted" id="scanState">ยังไม่ได้สแกน</span></div>
+   <p class="muted" id="scanWarning" style="font-size:11px;margin-top:14px">สแกนเฉพาะ IPv4 subnet ของ eth0 ขนาดไม่เกิน /24 อุปกรณ์ที่ปิด Ping และไม่มี ARP entry อาจไม่ปรากฏ</p>
+  </div>
+  <div class="section-head"><h2>อุปกรณ์ที่ตรวจพบ <span id="scanCount">0 เครื่อง</span></h2></div>
+  <div class="card table-wrap"><table><thead><tr><th>IP ADDRESS</th><th>MAC ADDRESS</th><th>HOSTNAME</th><th>สถานะ / หลักฐาน</th></tr></thead><tbody id="scanRows"><tr><td colspan="4" class="empty">กดเริ่มสแกนเพื่อค้นหาอุปกรณ์</td></tr></tbody></table></div>
+ </section>
+
+ <section class="page" id="history">
+  <div class="section-head"><h2>ประวัติทดสอบเดิม</h2><span>อ่านอย่างเดียว ไม่บันทึกเพิ่มจากหน้าเว็บนี้</span></div>
+  <div class="card"><div class="actions"><button onclick="loadHistory()">รีเฟรช</button><button class="green" onclick="location.href='/api/history/export.csv'">Export CSV</button><input id="filter" style="max-width:250px" placeholder="ค้นหา IP / ผลทดสอบ" oninput="filterHistory()"></div><p class="muted" id="count"></p><div class="table-wrap"><table><thead><tr><th>ID</th><th>เวลา</th><th>ผล</th><th>IP</th><th>Gateway</th><th>Speed</th><th>Duplex</th><th>Ping GW</th><th>Ping Internet</th></tr></thead><tbody id="rows"><tr><td colspan="9" class="empty">กดรีเฟรชเพื่อโหลด</td></tr></tbody></table></div></div>
+ </section>
+
+ <section class="page" id="site">
+  <div class="section-head"><h2>ข้อมูลงานบริการ</h2><span>กรอกชั่วคราวเพื่อสร้าง PDF · ไม่บันทึกลงเว็บ</span></div>
+  <div class="card" id="siteForm">
+   <div class="formgrid">
+    <div class="field"><label>ลูกค้า / บริษัท</label><input id="customer" placeholder="ชื่อลูกค้า / บริษัท"></div>
+    <div class="field"><label>สถานที่ / สาขา</label><input id="siteName" placeholder="สถานที่ให้บริการ"></div>
+    <div class="field"><label>เลขที่งาน (Job No.)</label><input id="jobNo" placeholder="เลขที่งาน"></div>
+    <div class="field"><label>วันที่ให้บริการ</label><input id="jobDate" type="date"></div>
+    <div class="field"><label>ผู้ติดต่อ</label><input id="contact" placeholder="ชื่อผู้ติดต่อ / เบอร์โทร"></div>
+    <div class="field"><label>ผู้ปฏิบัติงาน</label><input id="technician" placeholder="ชื่อช่าง"></div>
+    <div class="field"><label>อุปกรณ์ / รุ่น</label><input id="equipment" placeholder="Switch / Router / Access Point ฯลฯ"></div>
+    <div class="field"><label>ประเภทงาน</label><select id="jobType"><option>ตรวจสอบระบบเครือข่าย</option><option>ติดตั้งระบบเครือข่าย</option><option>แก้ไขปัญหาเครือข่าย</option><option>บำรุงรักษา</option><option>อื่น ๆ</option></select></div>
+    <div class="field wide"><label>รายละเอียดงาน / ผลการดำเนินงาน / ข้อเสนอแนะ</label><textarea id="jobNotes" placeholder="บันทึกรายละเอียดที่ต้องการให้ปรากฏในเอกสาร"></textarea></div>
+   </div>
+   <div class="actions"><button class="green" onclick="go('report')">ไปหน้ารายงาน PDF</button><button class="ghost" onclick="clearWorkForm()">ล้างข้อมูลในฟอร์ม</button></div>
+  </div>
+ </section>
+
+ <section class="page" id="report">
+  <div class="section-head no-print"><h2>รายงานบริการ</h2><span>เอกสาร A4 สำหรับส่งมอบลูกค้า</span></div>
+  <div class="card no-print" id="reportEditor">
+   <p class="muted">รายงานจะนำข้อมูลจากฟอร์มข้อมูลงานและผลทดสอบล่าสุดมาใส่ให้อัตโนมัติ กดสร้างตัวอย่างก่อนพิมพ์</p>
+   <div class="actions"><button onclick="buildReport()">สร้าง / อัปเดตรายงาน</button><button class="green" onclick="printPDF()">Export PDF / พิมพ์</button><button class="secondary" onclick="go('site')">กลับไปแก้ข้อมูลงาน</button></div>
+   <p class="muted" style="font-size:11px">เลือก “Save as PDF” ในหน้าต่างพิมพ์ของเบราว์เซอร์ เพื่อบันทึกเป็นไฟล์ PDF</p>
+  </div>
+  <div id="printReport" class="report-paper">
+   <div class="report-head"><div><h2>LAN TESTER PRO</h2><div>NETWORK FIELD SERVICE REPORT</div></div><div style="text-align:right"><b>SERVICE REPORT</b><div id="pDate">วันที่: —</div><div id="pJob">เลขที่งาน: —</div></div></div>
+   <h3>1. ข้อมูลงานบริการ</h3>
+   <table class="report-table"><tbody>
+    <tr><td><b>ลูกค้า / บริษัท</b></td><td id="pCustomer">—</td><td><b>สถานที่</b></td><td id="pSite">—</td></tr>
+    <tr><td><b>ผู้ติดต่อ</b></td><td id="pContact">—</td><td><b>ผู้ปฏิบัติงาน</b></td><td id="pTech">—</td></tr>
+    <tr><td><b>ประเภทงาน</b></td><td id="pType">—</td><td><b>อุปกรณ์ / รุ่น</b></td><td id="pEquipment">—</td></tr>
+   </tbody></table>
+   <h3>2. ผลการตรวจสอบเครือข่าย LAN</h3>
+   <table class="report-table"><tbody>
+    <tr><td><b>Interface</b></td><td id="pIface">—</td><td><b>สถานะ Link</b></td><td id="pStatus">—</td></tr>
+    <tr><td><b>IPv4</b></td><td id="pIP">—</td><td><b>Subnet</b></td><td id="pSubnet">—</td></tr>
+    <tr><td><b>Gateway</b></td><td id="pGateway">—</td><td><b>DNS</b></td><td id="pDNS">—</td></tr>
+    <tr><td><b>Speed / Duplex</b></td><td id="pLink">—</td><td><b>MAC Address</b></td><td id="pMAC">—</td></tr>
+    <tr><td><b>Gateway Ping</b></td><td id="pGW">—</td><td><b>Internet Ping</b></td><td id="pInternet">—</td></tr>
+   </tbody></table>
+   <h3>3. รายละเอียดการดำเนินงาน / หมายเหตุ</h3><div id="pNotes" style="min-height:65px;white-space:pre-wrap;border:1px solid #cbd5e1;padding:10px">—</div>
+   <div class="signatures"><div class="sign">ลงชื่อผู้ปฏิบัติงาน<br><br><br>(....................................................)<br>วันที่ ........../........../..........</div><div class="sign">ลงชื่อผู้รับบริการ<br><br><br>(....................................................)<br>วันที่ ........../........../..........</div></div>
+   <div style="border-top:1px solid #cbd5e1;margin-top:30px;padding-top:8px;font-size:10px;color:#64748b">เอกสารนี้จัดทำจากข้อมูลที่กรอกและผลการทดสอบที่ระบบได้รับ ณ เวลาจัดทำรายงาน</div>
+  </div>
+ </section>
+ <div class="foot">LAN TESTER PRO · Web-only update · Existing Pi display and legacy scanner remain separate</div>
+</main></div>
+<script>
+var latest=null,historyData=[],busy=false,scanBusy=false,scanDevices=[];
+function $(id){return document.getElementById(id)}
+function val(id){return ($(id).value||'').trim()}
+function put(id,v){var e=$(id);if(e)e.textContent=(v===undefined||v===null||v===''?'N/A':v)}
+function first(o,keys){for(var i=0;i<keys.length;i++){if(o&&o[keys[i]]!==undefined&&o[keys[i]]!==null&&o[keys[i]]!=='')return o[keys[i]]}return 'N/A'}
+function esc(v){return String(v===undefined||v===null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function go(id){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===id)});$(id).classList.add('active');var names={dashboard:'ภาพรวมระบบ LAN',lantest:'ทดสอบ LAN',switch:'ข้อมูล Switch',traffic:'Network Traffic',scanner:'IP Scanner ใหม่',history:'ประวัติทดสอบ',report:'รายงานบริการ PDF',site:'ข้อมูลงานบริการ'};put('pageTitle',names[id]);if(id==='history')loadHistory();if(id==='report')buildReport()}
+document.querySelectorAll('.nav button').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-page'))}});
+function render(d){
+ latest=d;var iface=String(first(d,['interface','ifname','device','interface_name'])).toLowerCase(),isLan=iface==='eth0';
+ $('sourceNotice').className='notice '+(isLan?'ok':'bad');$('sourceNotice').textContent=isLan?'API รายงาน interface เป็น eth0 (Ethernet)':'ไม่ยืนยัน Ethernet: API รายงาน '+iface;
+ $('lanNotice').className='notice '+(isLan?'ok':'bad');$('lanNotice').textContent=isLan?'ข้อมูล API ระบุ eth0 แต่การยืนยันเส้นทางทุกคำสั่งขึ้นกับ Backend':'ไม่พบการยืนยัน eth0';
+ $('liveDot').className='dot '+(isLan?'ok':'bad');put('liveText',isLan?'API ONLINE · ETH0':'API ONLINE · CHECK');
+ put('status',isLan?first(d,['status_title','result','status']):'ไม่ยืนยัน LAN');put('ip',isLan?first(d,['ip','ipv4','ip_address']):'—');put('iface',iface);put('speed',isLan?first(d,['speed','link_speed']):'—');put('duplex',isLan?first(d,['duplex']):'—');put('gateway',isLan?first(d,['gateway']):'—');
+ var m={hostname:['hostname'],mac:['mac','mac_address'],subnet:['subnet','prefix'],mtu:['mtu'],dns:['dns'],ipv6:['ipv6'],gwmac:['gateway_mac'],route:['route'],gwPing:['gw_ping','ping_gateway','pingGateway'],internetPing:['inet_ping','ping_internet','pingInternet'],connected:['connected','link_status'],sourceInterface:['interface','ifname']};
+ Object.keys(m).forEach(function(k){put(k,isLan?first(d,m[k]):'—')});
+ var sw={swName:['switch','switch_name'],swPort:['port','switch_port'],swVlan:['vlan','vlan_id'],swMgmt:['switch_management_ip','management_ip'],chassis:['chassis_id'],portDesc:['port_description','port_desc'],capability:['switch_capability','capability']};Object.keys(sw).forEach(function(k){put(k,isLan?first(d,sw[k]):'—')});
+ var tr={rxBytes:['rx_bytes'],txBytes:['tx_bytes'],rxErrors:['rx_errors'],txErrors:['tx_errors'],rxPackets:['rx_packets'],txPackets:['tx_packets'],rxDropped:['rx_dropped'],txDropped:['tx_dropped']};Object.keys(tr).forEach(function(k){put(k,isLan?first(d,tr[k]):'—')});
+ var sm={t_ip:['ip','ipv4'],t_subnet:['subnet','prefix'],t_gateway:['gateway'],t_link:['speed','link_speed'],t_gw:['gw_ping','ping_gateway'],t_inet:['inet_ping','ping_internet']};Object.keys(sm).forEach(function(k){put(k,isLan?first(d,sm[k]):'—')});
+ buildReport()
+}
+function runTest(){if(busy)return;busy=true;put('liveText','กำลังทดสอบ');var x=new XMLHttpRequest();x.open('GET','/api/test?t='+Date.now(),true);x.timeout=30000;x.onreadystatechange=function(){if(x.readyState!==4)return;busy=false;if(x.status>=200&&x.status<300){try{render(JSON.parse(x.responseText))}catch(e){put('liveText','ข้อมูลไม่ถูกต้อง')}}else{put('liveText','API ไม่ตอบสนอง');$('liveDot').className='dot bad'}};x.ontimeout=function(){busy=false;put('liveText','หมดเวลา');$('liveDot').className='dot bad'};x.send()}
+function scanNetwork(){if(scanBusy)return;scanBusy=true;put('scanState','กำลังสแกน eth0...');$('scanRows').innerHTML='<tr><td colspan="4" class="empty">กำลังค้นหาอุปกรณ์ในวง LAN</td></tr>';var x=new XMLHttpRequest();x.open('GET','/api/scan-v2?t='+Date.now(),true);x.timeout=90000;x.onreadystatechange=function(){if(x.readyState!==4)return;scanBusy=false;try{var r=JSON.parse(x.responseText);if(x.status<200||x.status>=300||!r.success){put('scanState',r.message||'สแกนไม่สำเร็จ');put('scanCount','0 เครื่อง');$('scanRows').innerHTML='<tr><td colspan="4" class="empty">'+esc(r.message||'ไม่สามารถสแกนได้')+'</td></tr>';return}scanDevices=r.devices||[];put('scanLocal',r.local_ip);put('scanNetwork',r.network);put('scanCount',scanDevices.length+' เครื่อง');put('scanState','สแกนเสร็จ · '+r.total_scanned+' IP');put('scanWarning',r.warning||'');$('scanRows').innerHTML=scanDevices.map(function(d){return '<tr><td>'+esc(d.ip)+'</td><td>'+esc(d.mac)+'</td><td>'+esc(d.hostname)+'</td><td>'+esc(d.status)+' · '+esc(d.evidence)+'</td></tr>'}).join('')||'<tr><td colspan="4" class="empty">ไม่พบอุปกรณ์ที่ตอบสนองหรือมี ARP entry</td></tr>'}catch(e){put('scanState','ข้อมูลจาก Scanner ไม่ถูกต้อง')}};x.onerror=function(){scanBusy=false;put('scanState','เชื่อมต่อ Scanner ไม่ได้')};x.ontimeout=function(){scanBusy=false;put('scanState','หมดเวลาสแกน')};x.send()}
+function loadHistory(){var x=new XMLHttpRequest();x.open('GET','/api/history?limit=500',true);x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status!==200){put('count','โหลดประวัติไม่สำเร็จ');return}try{var r=JSON.parse(x.responseText);historyData=r.records||r.history||r;filterHistory()}catch(e){put('count','รูปแบบประวัติไม่ถูกต้อง')}};x.send()}
+function filterHistory(){var q=(($('filter').value)||'').toLowerCase();var a=historyData.filter(function(r){return JSON.stringify(r).toLowerCase().indexOf(q)>=0});put('count',a.length+' รายการ');$('rows').innerHTML=a.map(function(r){return '<tr><td>'+esc(r.id)+'</td><td>'+esc(r.timestamp)+'</td><td>'+esc(r.result)+'</td><td>'+esc(r.ip)+'</td><td>'+esc(r.gateway)+'</td><td>'+esc(r.speed)+'</td><td>'+esc(r.duplex)+'</td><td>'+esc(r.ping_gateway)+'</td><td>'+esc(r.ping_internet)+'</td></tr>'}).join('')||'<tr><td colspan="9" class="empty">ไม่พบประวัติ</td></tr>'}
+function buildReport(){
+ var d=latest||{},v={pDate:val('jobDate')||new Date().toLocaleDateString('th-TH'),pJob:val('jobNo')||'—',pCustomer:val('customer')||'—',pSite:val('siteName')||'—',pContact:val('contact')||'—',pTech:val('technician')||'—',pType:val('jobType')||'—',pEquipment:val('equipment')||'—'};
+ Object.keys(v).forEach(function(k){put(k,v[k])});
+ var iface=first(d,['interface','ifname']);var isLan=String(iface).toLowerCase()==='eth0';
+ var fields={pIface:isLan?iface:'ไม่ยืนยัน ('+iface+')',pStatus:isLan?first(d,['status_title','result','connected']):'ไม่ยืนยัน Ethernet',pIP:isLan?first(d,['ip','ipv4']):'—',pSubnet:isLan?first(d,['subnet','prefix']):'—',pGateway:isLan?first(d,['gateway']):'—',pDNS:isLan?first(d,['dns']):'—',pLink:isLan?first(d,['speed','link_speed'])+' / '+first(d,['duplex']):'—',pMAC:isLan?first(d,['mac','mac_address']):'—',pGW:isLan?first(d,['gw_ping','ping_gateway']):'—',pInternet:isLan?first(d,['inet_ping','ping_internet']):'—',pNotes:val('jobNotes')||'—'};
+ Object.keys(fields).forEach(function(k){put(k,fields[k])})
+}
+function printPDF(){buildReport();window.print()}
+function clearWorkForm(){['customer','siteName','jobNo','jobDate','contact','technician','equipment','jobNotes'].forEach(function(id){$(id).value=''});$('jobType').selectedIndex=0}
+runTest();setInterval(runTest,20000);
+</script>
+</body></html>

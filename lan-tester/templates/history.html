@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAN TESTER - HISTORY</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 16px;
+    background: #020913;
+    color: #eef6ff;
+    font-family: Arial, sans-serif;
+}
+.page {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #1673a9;
+}
+h2 {
+    margin: 0;
+    color: #eaf6ff;
+    font-size: 22px;
+}
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+button, .export {
+    display: inline-block;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+.back { background: #53677d; }
+.export { background: #087d59; }
+.panel {
+    margin-top: 16px;
+    padding: 14px;
+    background: #0a1b2b;
+    border: 1px solid #17466b;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+.summary {
+    margin-bottom: 12px;
+    color: #8ecbff;
+    font-size: 13px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+    font-size: 13px;
+}
+th, td {
+    padding: 11px 9px;
+    text-align: left;
+    border-bottom: 1px solid #1a344b;
+    white-space: nowrap;
+}
+th {
+    color: #78bdff;
+    background: #10283e;
+}
+td { color: #e3edf7; }
+.pass { color: #36d99a; font-weight: bold; }
+.fail { color: #ff6675; font-weight: bold; }
+.empty {
+    padding: 28px;
+    text-align: center;
+    color: #9bb0c5;
+}
+#message {
+    color: #ffb7b7;
+    padding: 12px 0;
+}
+@media(max-width:600px) {
+    body { padding: 9px; }
+    .header { align-items: flex-start; }
+    h2 { font-size: 19px; }
+    button, .export { padding: 11px 12px; }
+    .panel { padding: 8px; }
+}
+
+/* RESPONSIVE HISTORY */
+html, body {
+    width:100%;
+    min-height:100%;
+    overflow-x:hidden;
+}
+.page {
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+}
+.panel {
+    max-width:100%;
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+    <div class="header">
+        <h2>LAN TESTER / HISTORY</h2>
+        <div class="actions">
+            <a class="export" href="/api/history/export.csv">EXPORT CSV</a>
+            <button class="back" onclick="goBack()">BACK</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="summary" id="summary">Loading history...</div>
+        <div id="message"></div>
+        <div id="table-area"></div>
+    </div>
+</div>
+
+<script>
+function esc(value){
+    return String(value === null || value === undefined ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function goBack(){
+    window.location.href = "/";
+}
+
+function loadHistory(){
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "/api/history?limit=500&_t=" + new Date().getTime(), true);
+
+    xhr.onreadystatechange = function(){
+        if(xhr.readyState !== 4){
+            return;
+        }
+
+        if(xhr.status !== 200){
+            document.getElementById("message").innerHTML =
+                "Unable to load history. HTTP " + xhr.status;
+            return;
+        }
+
+        var data;
+        try{
+            data = JSON.parse(xhr.responseText);
+        }catch(e){
+            document.getElementById("message").innerHTML =
+                "Invalid server response.";
+            return;
+        }
+
+        var records = data.records || [];
+        document.getElementById("summary").innerHTML =
+            "TOTAL RECORDS: " + esc(data.count || 0);
+
+        if(records.length === 0){
+            document.getElementById("table-area").innerHTML =
+                '<div class="empty">No saved tests yet.</div>';
+            return;
+        }
+
+        var html = '<table><thead><tr>' +
+            '<th>ID</th><th>DATE / TIME</th><th>RESULT</th>' +
+            '<th>IPv4</th><th>GATEWAY</th><th>SPEED</th>' +
+            '<th>DUPLEX</th><th>GW PING</th><th>INTERNET PING</th>' +
+            '</tr></thead><tbody>';
+
+        for(var i = 0; i < records.length; i++){
+            var r = records[i];
+            var result = String(r.result || "");
+            var cls = result.indexOf("PASS") === 0 ? "pass" : "fail";
+
+            html += "<tr>" +
+                "<td>" + esc(r.id) + "</td>" +
+                "<td>" + esc(r.timestamp) + "</td>" +
+                '<td class="' + cls + '">' + esc(result) + "</td>" +
+                "<td>" + esc(r.ip) + "</td>" +
+                "<td>" + esc(r.gateway) + "</td>" +
+                "<td>" + esc(r.speed) + "</td>" +
+                "<td>" + esc(r.duplex) + "</td>" +
+                "<td>" + esc(r.ping_gateway) + "</td>" +
+                "<td>" + esc(r.ping_internet) + "</td>" +
+                "</tr>";
+        }
+
+        html += "</tbody></table>";
+        document.getElementById("table-area").innerHTML = html;
+    };
+
+    xhr.onerror = function(){
+        document.getElementById("message").innerHTML =
+            "Network error while loading history.";
+    };
+
+    xhr.send(null);
+}
+
+loadHistory();
+</script>
+</body>
+</html>

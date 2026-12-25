@@ -1,0 +1,31 @@
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+backup*/
+**/backup*/
+*.backup
+*.bak
+*.bak*
+*.before*
+*.partial_backup
+
+# Logs and secrets
+*.log
+.env
+
+# Temporary and old project files
+*backup*
+*broken*
+*current_broken*
+*.tmp
+*.zip
+*.tar.gz
+*.old

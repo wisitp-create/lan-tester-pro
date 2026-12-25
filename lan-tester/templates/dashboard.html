@@ -1,0 +1,1089 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAN TESTER</title>
+
+<script>if(/armv[67]l|raspberry/i.test(navigator.userAgent)){document.documentElement.className += " pi-device";}</script>
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-user-select:none;
+    user-select:none;
+}
+
+html,body{
+    width:480px;
+    height:320px;
+    overflow:hidden;
+    background:#020913;
+    color:#fff;
+    font-family:Arial,sans-serif;
+}
+
+button{
+    border:0;
+    outline:0;
+    font-family:Arial,sans-serif;
+    touch-action:manipulation;
+}
+
+.page{
+    width:480px;
+    height:320px;
+    padding:4px;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 50% -20%,#12375c 0,#071522 42%,#020913 100%);
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    height:27px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7px;
+    border-bottom:1px solid #0b76c9;
+}
+
+.title{
+    color:#eaf6ff;
+    font-size:18px;
+    font-weight:900;
+    letter-spacing:.5px;
+}
+
+.title:before{
+    content:"⌘";
+    color:#36aaff;
+    margin-right:7px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#6bbaff;
+    font-size:9px;
+    font-weight:900;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    height:106px;
+    margin-top:4px;
+    margin-bottom:4px;
+
+    display:flex;
+    align-items:center;
+
+    border:1px solid #1673a9;
+    border-radius:12px;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(135deg,
+            rgba(0,102,160,.30),
+            rgba(3,13,24,.96));
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.07),
+        0 0 12px rgba(0,120,220,.15);
+}
+
+.hero-left{
+    width:58%;
+    height:100%;
+
+    display:flex;
+    align-items:center;
+
+    padding-left:16px;
+}
+
+.hero-icon{
+    width:82px;
+    height:82px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin-right:14px;
+
+    font-size:58px;
+    line-height:1;
+
+    border:7px solid #22e39b;
+
+    color:#fff;
+
+    background:
+        radial-gradient(circle,
+            #18362f 0,
+            #09231e 65%,
+            #06140f 100%);
+
+    box-shadow:
+        0 0 15px rgba(0,255,160,.30),
+        inset 0 0 15px rgba(0,255,160,.15);
+}
+
+.hero-text{
+    min-width:0;
+}
+
+.hero-label{
+    color:#24e69b;
+    font-size:13px;
+    font-weight:900;
+    margin-bottom:1px;
+}
+
+.hero-status{
+    color:#fff;
+    font-size:38px;
+    line-height:40px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.hero-sub{
+    color:#1fe79b;
+    font-size:10px;
+    font-weight:900;
+}
+
+.hero-right{
+    width:42%;
+    height:100%;
+    padding:9px 10px 9px 4px;
+}
+
+.side-row{
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid rgba(80,130,170,.18);
+}
+
+.side-row:last-child{
+    border-bottom:0;
+}
+
+.side-label{
+    color:#54aaff;
+    font-size:10px;
+    font-weight:900;
+}
+
+.side-value{
+    color:#fff;
+    font-size:11px;
+    font-weight:900;
+    text-align:right;
+}
+
+.pill{
+    min-width:43px;
+    padding:4px 7px;
+    border-radius:7px;
+    text-align:center;
+    font-size:8px;
+    font-weight:900;
+    background:#13a96c;
+    color:#fff;
+}
+
+/* ================= FAIL ================= */
+
+.hero.fail{
+    border-color:#ff3e58;
+
+    background:
+        linear-gradient(135deg,
+            rgba(120,10,25,.42),
+            rgba(16,5,11,.96));
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.06),
+        0 0 13px rgba(255,35,65,.18);
+}
+
+.hero.fail .hero-icon{
+    border-color:#ff455d;
+    color:#fff;
+
+    background:
+        radial-gradient(circle,
+            #39131b,
+            #1a080d 68%,
+            #100407);
+
+    box-shadow:
+        0 0 15px rgba(255,40,70,.28);
+}
+
+.hero.fail .hero-label,
+.hero.fail .hero-sub{
+    color:#ff5267;
+}
+
+/* ================= METRICS ================= */
+
+.metrics{
+    height:61px;
+    display:flex;
+    margin-bottom:4px;
+}
+
+.metric{
+    flex:1;
+    margin-right:4px;
+
+    padding:6px 8px;
+
+    border:1px solid #115a91;
+    border-radius:9px;
+
+    background:
+        linear-gradient(145deg,#0c253a,#061421);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.04),
+        0 3px 8px rgba(0,0,0,.3);
+}
+
+.metric:last-child{
+    margin-right:0;
+}
+
+.metric-title{
+    color:#45a8ff;
+    font-size:8px;
+    font-weight:900;
+    margin-bottom:4px;
+}
+
+.metric-value{
+    color:#fff;
+    font-size:13px;
+    font-weight:900;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.good{
+    color:#18e99b !important;
+}
+
+.bad{
+    color:#ff4e60 !important;
+}
+
+/* ================= INFO ================= */
+
+.info{
+    height:59px;
+    display:flex;
+    margin-bottom:4px;
+}
+
+.info-card{
+    flex:1;
+    margin-right:4px;
+
+    padding:6px 8px;
+
+    border:1px solid #104e7e;
+    border-radius:9px;
+
+    background:
+        linear-gradient(145deg,#0b2235,#06131f);
+}
+
+.info-card:last-child{
+    margin-right:0;
+}
+
+.info-title{
+    color:#45a8ff;
+    font-size:8px;
+    font-weight:900;
+    margin-bottom:5px;
+}
+
+.info-value{
+    color:#fff;
+    font-size:11px;
+    font-weight:900;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    height:40px;
+    display:flex;
+}
+
+.btn{
+    height:40px;
+    flex:1;
+    margin-right:5px;
+
+    border-radius:8px;
+
+    color:#fff;
+    font-size:13px;
+    font-weight:900;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.18),
+        0 3px 8px rgba(0,0,0,.4);
+}
+
+.btn:last-child{
+    margin-right:0;
+}
+
+.details{
+    background:
+        linear-gradient(180deg,#1684ed,#0865ca);
+}
+
+.exit{
+    background:
+        linear-gradient(180deg,#ff5159,#df3543);
+}
+
+.btn:active{
+    opacity:.72;
+}
+
+
+.save-test{
+    background:linear-gradient(180deg,#13b981,#087d59);
+}
+.history-btn{
+    background:linear-gradient(180deg,#1684ed,#0865ca);
+}
+
+/* ================= MESSAGE ================= */
+
+.message{
+    display:none;
+}
+
+/* =====================================================
+   IPv4 FULL DISPLAY
+   ===================================================== */
+
+.ip-value {
+    font-size: 9px !important;
+    font-weight: 900 !important;
+
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+
+    width: auto !important;
+    max-width: none !important;
+
+    letter-spacing: -0.35px;
+}
+\n
+/* =====================================================
+   FORCE FULL IPv4 DISPLAY
+   ===================================================== */
+
+.info-card {
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+.info-value.ip-full {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    font-size: 8px !important;
+    font-weight: 900 !important;
+
+    white-space: nowrap !important;
+    overflow: visible !important;
+
+    text-overflow: clip !important;
+
+    letter-spacing: -0.25px !important;
+}
+
+
+/* RESPONSIVE WEB */
+html, body {
+    width:100%;
+    min-height:100vh;
+    height:auto;
+    overflow:auto;
+}
+.page {
+    width:100%;
+    max-width:1200px;
+    min-height:100vh;
+    height:auto;
+    margin:0 auto;
+}
+.footer { width:100%; }
+
+/* PI: KEEP ORIGINAL 480x320 */
+html.pi-device, html.pi-device body {
+    width:480px;
+    height:320px;
+    min-height:320px;
+    overflow:hidden;
+}
+.pi-device .page {
+    width:480px;
+    height:320px;
+    min-height:320px;
+    margin:0;
+}
+.pi-device .save-test,
+.pi-device .history-btn {
+    display:none !important;
+}
+@media(max-width:600px) {
+    body { overflow:auto; }
+    .page { padding:4px; }
+    .header { max-width:100%; }
+    .hero { width:100%; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="header">
+
+        <div class="title">
+            LAN TESTER
+        </div>
+
+        <div class="header-right">
+            <span id="header-interface">ETH0</span>
+            <span>▣</span>
+            <span id="clock">--:--</span>
+        </div>
+
+    </div>
+
+
+    <div id="hero" class="hero">
+
+        <div class="hero-left">
+
+            <div id="hero-icon" class="hero-icon">✓</div>
+
+            <div class="hero-text">
+
+                <div class="hero-label">
+                    NETWORK
+                </div>
+
+                <div id="status-title" class="hero-status">
+                    TESTING
+                </div>
+
+                <div id="status-sub" class="hero-sub">
+                    CHECKING NETWORK...
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-right">
+
+            <div class="side-row">
+                <span class="side-label">LINK</span>
+                <span id="link-value" class="side-value">N/A</span>
+            </div>
+
+            <div class="side-row">
+                <span class="side-label">GATEWAY</span>
+                <span id="gateway-pill" class="pill">N/A</span>
+            </div>
+
+            <div class="side-row">
+                <span class="side-label">INTERNET</span>
+                <span id="internet-pill" class="pill">N/A</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="metrics">
+
+        <div class="metric">
+            <div class="metric-title">LINK</div>
+            <div id="metric-link" class="metric-value">N/A</div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-title">GATEWAY</div>
+            <div id="metric-gateway" class="metric-value">N/A</div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-title">INTERNET</div>
+            <div id="metric-internet" class="metric-value">N/A</div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-title">TRAFFIC</div>
+            <div id="metric-traffic" class="metric-value">N/A</div>
+        </div>
+
+    </div>
+
+
+    <div class="info">
+
+        <div class="info-card">
+            <div class="info-title">IPv4</div>
+            <div id="ip-value" class="info-value ip-full">N/A</div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title">SWITCH</div>
+            <div id="switch-value" class="info-value">N/A</div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title">PORT</div>
+            <div id="port-value" class="info-value">N/A</div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-title">VLAN</div>
+            <div id="vlan-value" class="info-value">N/A</div>
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+
+        <button class="btn save-test" onclick="saveCurrentTest()">
+            SAVE
+        </button>
+
+        <button class="btn history-btn" onclick="openHistory()">
+            HISTORY
+        </button>
+
+
+        <button
+            class="btn details"
+            onclick="showDetails()">
+            DETAILS
+        </button>
+
+        <button
+            class="btn exit"
+            onclick="exitApp()">
+            EXIT
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+var xhrBusy = false;
+var latestTestData = null;
+var saveBusy = false;
+
+
+/* ================= HELPERS ================= */
+
+function text(id,value){
+
+    var e=document.getElementById(id);
+
+    if(!e){
+        return;
+    }
+
+    if(value===undefined ||
+       value===null ||
+       value===""){
+        value="N/A";
+    }
+
+    e.innerHTML=String(value);
+}
+
+
+function isPass(value){
+
+    return value &&
+           String(value).indexOf("PASS")===0;
+}
+
+
+function setClass(id,cls){
+
+    var e=document.getElementById(id);
+
+    if(e){
+        e.className=cls;
+    }
+}
+
+
+/* ================= RESULT ================= */
+
+function applyResult(data){
+
+    if(!data){
+        return;
+    }
+
+    latestTestData = data;
+
+    var connected =
+        data.connected !== false;
+
+
+    var hero =
+        document.getElementById("hero");
+
+    var icon =
+        document.getElementById("hero-icon");
+
+
+    if(connected){
+
+        hero.className="hero";
+        icon.innerHTML="✓";
+
+        text(
+            "status-title",
+            data.status_title || "PASS"
+        );
+
+        text(
+            "status-sub",
+            data.status_sub || "NETWORK ONLINE"
+        );
+
+    }else{
+
+        hero.className="hero fail";
+        icon.innerHTML="×";
+
+        text(
+            "status-title",
+            "FAIL"
+        );
+
+        text(
+            "status-sub",
+            "NO CABLE"
+        );
+    }
+
+
+    /* LINK */
+
+    var link =
+        connected
+        ? (data.speed || data.link_state || "UP")
+        : "DISCONNECTED";
+
+    text("link-value",link);
+    text("metric-link",link);
+
+
+    setClass(
+        "link-value",
+        "side-value " +
+        (connected ? "good" : "bad")
+    );
+
+    setClass(
+        "metric-link",
+        "metric-value " +
+        (connected ? "good" : "bad")
+    );
+
+
+    /* GATEWAY */
+
+    var gw =
+        connected
+        ? (data.gw_ping || "FAIL")
+        : "FAIL";
+
+    text("gateway-pill",
+        isPass(gw) ? "PASS" : "FAIL");
+
+    text("metric-gateway",gw);
+
+    setClass(
+        "metric-gateway",
+        "metric-value " +
+        (isPass(gw) ? "good" : "bad")
+    );
+
+    document.getElementById("gateway-pill").style.background =
+        isPass(gw) ? "#12aa6b" : "#ef4354";
+
+
+    /* INTERNET */
+
+    var inet =
+        connected
+        ? (data.inet_ping || "FAIL")
+        : "FAIL";
+
+    text(
+        "internet-pill",
+        isPass(inet) ? "PASS" : "FAIL"
+    );
+
+    text(
+        "metric-internet",
+        inet
+    );
+
+    setClass(
+        "metric-internet",
+        "metric-value " +
+        (isPass(inet) ? "good" : "bad")
+    );
+
+    document.getElementById("internet-pill").style.background =
+        isPass(inet) ? "#12aa6b" : "#ef4354";
+
+
+    /* REAL DATA */
+
+    text(
+        "ip-value",
+        data.ip || data.ipv4 || "N/A"
+    );
+
+    text(
+        "switch-value",
+        data.switch || "N/A"
+    );
+
+    text(
+        "port-value",
+        data.port || "N/A"
+    );
+
+    text(
+        "vlan-value",
+        data.vlan || "N/A"
+    );
+
+
+    /* TRAFFIC */
+
+    var rx =
+        data.rx_bytes || "0";
+
+    var tx =
+        data.tx_bytes || "0";
+
+    text(
+        "metric-traffic",
+        "RX " + rx
+    );
+
+
+    /* HEADER */
+
+    text(
+        "header-interface",
+        data.interface || "ETH0"
+    );
+}
+
+
+/* ================= API ================= */
+
+function runTest(){
+
+    if(xhrBusy){
+        return;
+    }
+
+    xhrBusy=true;
+
+    var xhr =
+        new XMLHttpRequest();
+
+    xhr.open(
+        "GET",
+        "/api/test?_t=" +
+        new Date().getTime(),
+        true
+    );
+
+    xhr.onreadystatechange=function(){
+
+        if(xhr.readyState!==4){
+            return;
+        }
+
+        xhrBusy=false;
+
+        if(xhr.status===200){
+
+            try{
+
+                var data =
+                    JSON.parse(xhr.responseText);
+
+                applyResult(data);
+
+            }catch(e){
+
+                console.log(e);
+            }
+        }
+    };
+
+    xhr.onerror=function(){
+        xhrBusy=false;
+    };
+
+    xhr.ontimeout=function(){
+        xhrBusy=false;
+    };
+
+    try{
+        xhr.timeout=15000;
+    }catch(e){}
+
+    xhr.send(null);
+}
+
+
+
+/* ================= HISTORY ACTIONS ================= */
+
+function openHistory(){
+    window.location.href = "/?page=history&v=" + new Date().getTime();
+}
+
+function saveCurrentTest(){
+
+    if(saveBusy){
+        return;
+    }
+
+    if(!latestTestData){
+        alert("Please wait for the network test result.");
+        return;
+    }
+
+    var d = latestTestData;
+
+    var payload = {
+        status_title: d.status_title || (d.connected === false ? "FAIL" : "PASS"),
+        ip: d.ip || d.ipv4 || "N/A",
+        gateway: d.gateway || "N/A",
+        speed: d.speed || d.link_state || "N/A",
+        duplex: d.duplex || "N/A",
+        gw_ping: d.gw_ping || "N/A",
+        inet_ping: d.inet_ping || "N/A"
+    };
+
+    saveBusy = true;
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/history/save", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+
+    xhr.onreadystatechange = function(){
+
+        if(xhr.readyState !== 4){
+            return;
+        }
+
+        saveBusy = false;
+
+        if(xhr.status === 200){
+            try{
+                var result = JSON.parse(xhr.responseText);
+                if(result.success){
+                    alert("TEST SAVED - ID: " + result.id);
+                }else{
+                    alert("Unable to save test.");
+                }
+            }catch(e){
+                alert("Invalid server response.");
+            }
+        }else{
+            alert("SAVE FAILED - HTTP " + xhr.status);
+        }
+    };
+
+    xhr.onerror = function(){
+        saveBusy = false;
+        alert("Network error while saving.");
+    };
+
+    xhr.send(JSON.stringify(payload));
+}
+
+/* ================= CLOCK ================= */
+
+function updateClock(){
+
+    var d=new Date();
+
+    var h=d.getHours();
+    var m=d.getMinutes();
+
+    if(h<10){
+        h="0"+h;
+    }
+
+    if(m<10){
+        m="0"+m;
+    }
+
+    text(
+        "clock",
+        h+":"+m
+    );
+}
+
+
+/* ================= NAV ================= */
+
+function showDetails(){
+
+    window.location.href =
+        "/?page=details&v=" +
+        new Date().getTime();
+}
+
+
+function exitApp(){
+
+    window.location.href =
+        "/app-exit?v=" +
+        new Date().getTime();
+}
+
+
+/* ================= TOUCH ================= */
+
+var touchLock=false;
+
+document.addEventListener(
+    "touchend",
+    function(e){
+
+        if(touchLock){
+            return;
+        }
+
+        var t=e.changedTouches[0];
+
+        if(!t){
+            return;
+        }
+
+        var el =
+            document.elementFromPoint(
+                t.clientX,
+                t.clientY
+            );
+
+        while(
+            el &&
+            el.tagName!=="BUTTON"
+        ){
+            el=el.parentNode;
+        }
+
+        if(el &&
+           el.tagName==="BUTTON"){
+
+            touchLock=true;
+
+            try{
+                el.click();
+            }catch(err){}
+
+            setTimeout(
+                function(){
+                    touchLock=false;
+                },
+                300
+            );
+
+            e.preventDefault();
+        }
+
+    },
+    false
+);
+
+
+/* ================= START ================= */
+
+updateClock();
+runTest();
+
+setInterval(
+    updateClock,
+    1000
+);
+
+
+/*
+ * REAL-TIME NETWORK CHECK
+ * ตรวจทุก 2 วินาที
+ */
+setInterval(
+    runTest,
+    2000
+);
+
+</script>
+
+</body>
+</html>

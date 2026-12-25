@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>NET FIELD | Network Tester</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:#080e19;
+    color:#e8eef8;
+    font-family:Arial,sans-serif;
+}
+header{
+    padding:20px 18px 16px;
+    background:#101a2b;
+    border-bottom:1px solid #26364d;
+}
+.brand{font-size:12px;color:#39b8ff;letter-spacing:2px;font-weight:bold}
+h1{font-size:22px;margin:7px 0}
+.sub{font-size:12px;color:#8fa2bc}
+.container{max-width:900px;margin:auto;padding:16px}
+.status{
+    padding:20px;
+    background:linear-gradient(135deg,#14263d,#101a2b);
+    border:1px solid #263d58;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+.status-top{display:flex;justify-content:space-between;align-items:center}
+.status-title{font-size:13px;color:#9eb1ca}
+.badge{
+    background:#26364a;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+.big{font-size:27px;font-weight:bold;margin-top:12px}
+.muted{color:#91a4bd;font-size:12px;margin-top:5px}
+.section{font-size:12px;color:#54bfff;letter-spacing:1px;margin:22px 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{
+    background:#111c2c;
+    border:1px solid #26364c;
+    border-radius:12px;
+    padding:15px;
+    min-width:0;
+}
+.card-label{font-size:11px;color:#8fa2bc;margin-bottom:10px}
+.card-value{font-size:17px;font-weight:bold;overflow-wrap:anywhere}
+.card-sub{font-size:11px;color:#8397b1;margin-top:6px}
+.good{color:#39d98a}
+.bad{color:#ff647c}
+.blue{color:#42baff}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tool{
+    display:block;
+    text-decoration:none;
+    color:#e8eef8;
+    background:#111c2c;
+    border:1px solid #26364c;
+    border-radius:12px;
+    padding:16px;
+}
+.tool-icon{font-size:22px;margin-bottom:9px}
+.tool-name{font-weight:bold;font-size:13px}
+.tool-desc{font-size:11px;color:#8fa2bc;margin-top:5px}
+footer{text-align:center;color:#64758c;font-size:10px;padding:25px 10px}
+.refresh{font-size:11px;color:#91a4bd;margin-top:12px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">NET FIELD / NETWORK DIAGNOSTIC SYSTEM</div>
+    <h1>Network Tester</h1>
+    <div class="sub">Raspberry Pi Field Service Dashboard</div>
+</header>
+
+<div class="container">
+
+    <div class="status">
+        <div class="status-top">
+            <div class="status-title">ETHERNET CONNECTION</div>
+            <div class="badge" id="badge">CHECKING</div>
+        </div>
+        <div class="big" id="main-status">กำลังตรวจสอบ...</div>
+        <div class="muted" id="interface">Interface: eth0</div>
+        <div class="refresh" id="updated">Waiting for data...</div>
+    </div>
+
+    <div class="section">NETWORK OVERVIEW</div>
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-label">LINK SPEED</div>
+            <div class="card-value blue" id="speed">N/A</div>
+            <div class="card-sub" id="duplex">Duplex: N/A</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">LAN IP ADDRESS</div>
+            <div class="card-value" id="ip">N/A</div>
+            <div class="card-sub" id="prefix">Prefix: N/A</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">GATEWAY</div>
+            <div class="card-value" id="gateway">N/A</div>
+            <div class="card-sub" id="gateway-mac">MAC: N/A</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">GATEWAY PING</div>
+            <div class="card-value" id="gw-ping">N/A</div>
+            <div class="card-sub">Local network</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">INTERNET PING</div>
+            <div class="card-value" id="inet-ping">N/A</div>
+            <div class="card-sub">8.8.8.8</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">DNS SERVER</div>
+            <div class="card-value" id="dns">N/A</div>
+            <div class="card-sub">DNS configuration</div>
+        </div>
+
+    </div>
+
+    <div class="section">SWITCH INFORMATION</div>
+    <div class="grid">
+        <div class="card">
+            <div class="card-label">SWITCH NAME</div>
+            <div class="card-value" id="switch">N/A</div>
+        </div>
+        <div class="card">
+            <div class="card-label">SWITCH PORT</div>
+            <div class="card-value" id="port">N/A</div>
+        </div>
+        <div class="card">
+            <div class="card-label">VLAN</div>
+            <div class="card-value" id="vlan">N/A</div>
+        </div>
+    </div>
+
+    <div class="section">ETHERNET TRAFFIC</div>
+    <div class="grid">
+        <div class="card">
+            <div class="card-label">RECEIVED / RX</div>
+            <div class="card-value good" id="rx">0 KB</div>
+            <div class="card-sub">Received data</div>
+        </div>
+        <div class="card">
+            <div class="card-label">TRANSMITTED / TX</div>
+            <div class="card-value blue" id="tx">0 KB</div>
+            <div class="card-sub">Transmitted data</div>
+        </div>
+    </div>
+
+    <div class="section">NETWORK DIAGNOSTIC TOOLS</div>
+    <div class="tools">
+        <a class="tool" href="/mobile/cable">
+            <div class="tool-icon">🔌</div>
+            <div class="tool-name">Cable Diagnostics</div>
+            <div class="tool-desc">Ethernet link information</div>
+        </a>
+        <a class="tool" href="/mobile/scanner">
+            <div class="tool-icon">🔎</div>
+            <div class="tool-name">IP Scanner</div>
+            <div class="tool-desc">Discover LAN devices</div>
+        </a>
+        <a class="tool" href="/mobile/ping">
+            <div class="tool-icon">📡</div>
+            <div class="tool-name">Ping Monitor</div>
+            <div class="tool-desc">Latency and packet loss</div>
+        </a>
+        <a class="tool" href="/mobile/speed">
+            <div class="tool-icon">⚡</div>
+            <div class="tool-name">Speed Test</div>
+            <div class="tool-desc">Network performance</div>
+        </a>
+        <a class="tool" href="/mobile/ports">
+            <div class="tool-icon">🖧</div>
+            <div class="tool-name">Port Scanner</div>
+            <div class="tool-desc">TCP service checking</div>
+        </a>
+        <a class="tool" href="/mobile/trace">
+            <div class="tool-icon">🛣️</div>
+            <div class="tool-name">Traceroute</div>
+            <div class="tool-desc">Network route analysis</div>
+        </a>
+        <a class="tool" href="/mobile/devices">
+            <div class="tool-icon">📋</div>
+            <div class="tool-name">Device Info</div>
+            <div class="tool-desc">Network information</div>
+        </a>
+        <a class="tool" href="/mobile/reports">
+            <div class="tool-icon">📄</div>
+            <div class="tool-name">Reports</div>
+            <div class="tool-desc">Test history and reports</div>
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    NET FIELD NETWORK TESTER<br>
+    Raspberry Pi Ethernet Diagnostic System
+</footer>
+
+<script>
+function put(id,value){
+    var el=document.getElementById(id);
+    if(el){
+        if(value===null || value===undefined || value===""){
+            value="N/A";
+        }
+        el.textContent=String(value);
+    }
+}
+
+function pingColor(id,value){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.className="card-value ";
+    if(String(value||"").indexOf("PASS")===0){
+        el.className+="good";
+    }else{
+        el.className+="bad";
+    }
+}
+
+function loadStatus(){
+    var xhr=new XMLHttpRequest();
+    xhr.open("GET","/api/test?_t="+new Date().getTime(),true);
+    xhr.timeout=15000;
+
+    xhr.onreadystatechange=function(){
+        if(xhr.readyState!==4)return;
+        if(xhr.status<200 || xhr.status>=300)return;
+
+        var d;
+        try{
+            d=JSON.parse(xhr.responseText);
+        }catch(e){return;}
+
+        var connected=(d.connected===true);
+
+        put("badge",connected?"LINK UP":"NO CABLE");
+        put("main-status",d.status_title || (connected?"CONNECTED":"DISCONNECTED"));
+        put("interface","Interface: "+(d.interface||"eth0"));
+        put("speed",d.speed);
+        put("duplex","Duplex: "+(d.duplex||"N/A"));
+        put("ip",d.ip||d.ipv4);
+        put("prefix", "Prefix: "+(d.prefix||"N/A"));
+        put("gateway",d.gateway);
+        put("gateway-mac","MAC: "+(d.gateway_mac||"N/A"));
+        put("gw-ping",d.gw_ping);
+        put("inet-ping",d.inet_ping);
+        put("dns",d.dns);
+        put("switch",d.switch);
+        put("port",d.port);
+        put("vlan",d.vlan);
+        put("rx",d.rx_bytes);
+        put("tx",d.tx_bytes);
+
+        pingColor("gw-ping",d.gw_ping);
+        pingColor("inet-ping",d.inet_ping);
+
+        var badge=document.getElementById("badge");
+        badge.style.color=connected?"#39d98a":"#ff647c";
+
+        var main=document.getElementById("main-status");
+        main.style.color=connected?"#39d98a":"#ff647c";
+
+        put("updated","Last update: "+new Date().toLocaleTimeString());
+    };
+
+    xhr.onerror=function(){
+        put("updated","Connection error");
+    };
+    xhr.ontimeout=function(){
+        put("updated","Request timeout");
+    };
+    xhr.send(null);
+}
+
+loadStatus();
+setInterval(loadStatus,3000);
+</script>
+
+</body>
+</html>
